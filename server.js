@@ -9,9 +9,8 @@ app.use(express.urlencoded({ extended: true })) // for parsing application/x-www
 
 app.get('/', (req,res)=> res.send(`Hello World!`))
 
-app.post('/profile', (req, res, next) => {
-  console.log(req.body)
-  res.json(req.body)
+app.post('/add', (req, res) => {
+  res.send('post received!')
 })
 
 app.listen(port, ()=> console.log(`App listenig on port: ${port}`))
