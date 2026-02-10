@@ -1,16 +1,26 @@
 const express = require('express')
+const cors = require('cors')
 
 const app = express()
 const port = 3000
+let animals = []
 
 app.use(express.json()) // for parsing application/json
 app.use(express.urlencoded({ extended: true })) // for parsing application/x-www-form-urlencoded
-
+app.use(cors())
 
 app.get('/', (req,res)=> res.send(`Hello World!`))
 
 app.post('/add', (req, res) => {
   res.send('post received!')
+})
+
+app.post('/animal', (req,res)=> {
+    console.log(`Aqui foi recebido: ${req.body.name}`)
+    const animal = req.body
+    animals.push(animal)
+    //console.log(animals)
+    res.send(animal)
 })
 
 app.listen(port, ()=> console.log(`App listenig on port: ${port}`))
