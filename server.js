@@ -5,11 +5,18 @@ const app = express()
 const port = 3000
 let animals = []
 
+const lion = {
+    name:'Lion',
+    fact:'Lions are fun!'
+}
+
 app.use(express.json()) // for parsing application/json
 app.use(express.urlencoded({ extended: true })) // for parsing application/x-www-form-urlencoded
 app.use(cors())
 
 app.get('/', (req,res)=> res.send(`Hello World!`))
+
+app.get('/animal', (req,res) => res.send(lion))
 
 app.post('/add', (req, res) => {
   res.send('post received!')
