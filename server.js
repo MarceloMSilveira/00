@@ -20,7 +20,7 @@ app.post('/animal', (req,res)=> {
     const animal = req.body
     animals.push(animal)
     //console.log(animals)
-    res.send(animal)
+    res.send({'Dado enviado pelo servidor':animal.name})
 })
 
 app.listen(port, ()=> console.log(`App listenig on port: ${port}`))
